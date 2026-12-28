@@ -1,0 +1,32 @@
+name: Publicar en Releases
+
+# Copia a Releases el programa ya fabricado, para descargarlo con un enlace directo.
+on:
+  workflow_dispatch:
+    inputs:
+      ejecucion:
+        description: Número de la ejecución que lo fabricó
+        required: true
+      version:
+        description: Etiqueta, por ejemplo 1.5.5-prueba1
+        required: true
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      EJECUCION: ${{ inputs.ejecucion }}
+      VERSION: ${{ inputs.version }}
+    steps:
+      - run: |
+          gh run download "$EJECUCION" --name Nelcom-Windows --dir salida
+          commit=$(gh api "repos/$GH_REPO/actions/runs/$EJECUCION" --jq .head_sha)
+          sha256sum salida/*.exe
+          gh release create "$VERSION" salida/*.exe --prerelease --target "$commit" \
+            --title "Nelcom $VERSION" --notes "Versión de prueba para Windows de 64 bits."
