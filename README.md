@@ -3,7 +3,7 @@
 Versión de [RustDesk](https://github.com/rustdesk/rustdesk) 1.5.5 con la marca de
 [NELCOM Technical Support](https://nelcomtech.com/). No es un producto oficial de RustDesk.
 
-**[Descargar Nelcom para Windows](https://github.com/nelcomper/nelcom-remoto/releases/latest/download/Nelcom.exe)**
+**[Descargar Nelcom para Windows](https://github.com/nelcomper/nelcom-remoto/releases/latest/download/Nelcom-Remoto.exe)**
 
 - `config.json`: nombre, contacto y, más adelante, servidor propio.
 - `marca/`: logo e íconos.

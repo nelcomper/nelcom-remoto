@@ -27,9 +27,15 @@ jobs:
       - run: |
           gh run download "$EJECUCION" --name Nelcom-Windows --dir salida
           commit=$(gh api "repos/$GH_REPO/actions/runs/$EJECUCION" --jq .head_sha)
-          # Nombre fijo: así releases/latest/download/Nelcom.exe siempre baja la última versión.
-          mv salida/*.exe salida/Nelcom.exe
-          sha256sum salida/Nelcom.exe
-          gh release create "$VERSION" salida/Nelcom.exe --latest --target "$commit" \
-            --title "Nelcom $VERSION" \
-            --notes "Soporte remoto de Nelcom para Windows de 64 bits, basado en RustDesk (AGPL-3.0). El código fuente está en este repositorio."
+          # Nombres fijos: releases/latest/download/<nombre> siempre baja la última versión.
+          # Nelcom.exe se conserva para que siga funcionando el primer enlace compartido.
+          mv salida/*.exe salida/Nelcom-Remoto.exe
+          cp salida/Nelcom-Remoto.exe salida/Nelcom.exe
+          sha256sum salida/*.exe
+          if gh release view "$VERSION" >/dev/null 2>&1; then
+            gh release upload "$VERSION" salida/Nelcom-Remoto.exe
+          else
+            gh release create "$VERSION" salida/Nelcom-Remoto.exe salida/Nelcom.exe --latest --target "$commit" \
+              --title "Nelcom $VERSION" \
+              --notes "Soporte remoto de Nelcom para Windows de 64 bits, basado en RustDesk (AGPL-3.0). El código fuente está en este repositorio."
+          fi
