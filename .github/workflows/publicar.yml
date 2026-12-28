@@ -8,7 +8,7 @@ on:
         description: Número de la ejecución que lo fabricó
         required: true
       version:
-        description: Etiqueta, por ejemplo 1.5.5-prueba1
+        description: Etiqueta, por ejemplo 1.5.5
         required: true
 
 permissions:
@@ -27,6 +27,9 @@ jobs:
       - run: |
           gh run download "$EJECUCION" --name Nelcom-Windows --dir salida
           commit=$(gh api "repos/$GH_REPO/actions/runs/$EJECUCION" --jq .head_sha)
-          sha256sum salida/*.exe
-          gh release create "$VERSION" salida/*.exe --prerelease --target "$commit" \
-            --title "Nelcom $VERSION" --notes "Versión de prueba para Windows de 64 bits."
+          # Nombre fijo: así releases/latest/download/Nelcom.exe siempre baja la última versión.
+          mv salida/*.exe salida/Nelcom.exe
+          sha256sum salida/Nelcom.exe
+          gh release create "$VERSION" salida/Nelcom.exe --latest --target "$commit" \
+            --title "Nelcom $VERSION" \
+            --notes "Soporte remoto de Nelcom para Windows de 64 bits, basado en RustDesk (AGPL-3.0). El código fuente está en este repositorio."
