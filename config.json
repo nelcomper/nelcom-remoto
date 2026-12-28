@@ -1,0 +1,11 @@
+{
+  "nombre": "Nelcom",
+  "descripcion": "Nelcom - Soporte remoto (basado en RustDesk)",
+  "whatsapp_visible": "962 353 645",
+  "whatsapp_enlace": "https://wa.me/51962353645?text=Hola%20Nelcom,%20necesito%20soporte%20remoto.",
+  "web_visible": "nelcomtech.com",
+  "web_enlace": "https://nelcomtech.com/",
+  "horario": ["Lun. a vie.: 10 a. m. a 7 p. m.", "Sáb.: 10 a. m. a 2 p. m.", "Soporte remoto fuera de horario: previa coordinación por WhatsApp"],
+  "servidor": "",
+  "clave_publica": ""
+}
